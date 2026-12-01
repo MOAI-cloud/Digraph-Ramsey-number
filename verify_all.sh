@@ -3,6 +3,8 @@
 #   THREADS=8 ./verify_all.sh                 threads for ext / glue (default 8)
 #   STAGEB_SAMPLE=1 ./verify_all.sh           also re-run one random Stage B slice (1,500 graphs; ~15-30 min)
 #   SKIP_FIGURES=1 ./verify_all.sh            do not redraw the figures (step 8 needs pdflatex with TikZ)
+#   LEAN=1 ./verify_all.sh                    also compile and check the Lean development (lean/check.sh; needs elan,
+#                                             and downloads about 7 GB the first time)
 # The full Stage B re-run is separate:  PAR=6 THR=4 upper_bound/scripts/step4_stageB.sh   (~110 thread-hours)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -49,9 +51,18 @@ else
   echo "     (pdflatex, pdftoppm or pdftocairo not found: figures not redrawn; SKIP_FIGURES=1 silences this step)"
 fi
 
+echo; echo "### 9. the formal proof (lean/)"
+if [ -n "${LEAN:-}" ]; then
+  lean/check.sh
+else
+  python3 lean/check_data.py
+  echo "     (only the graphs in the Lean files were compared with the data; LEAN=1 or lean/check.sh compiles and"
+  echo "     checks the Lean development)"
+fi
+
 if [ -n "${STAGEB_SAMPLE:-}" ]; then
   off=$(( $(shuf -i 0-102 -n 1) * 1500 ))
-  echo; echo "### 9. re-run of the Stage B slice starting at $off (threads $THREADS)"
+  echo; echo "### 10. re-run of the Stage B slice starting at $off (threads $THREADS)"
   SLICES="$off" THR=$THREADS $UB/scripts/step4_stageB.sh
 fi
 

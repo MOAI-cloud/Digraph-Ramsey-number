@@ -1,0 +1,86 @@
+### 1. the graphs in the Lean files are those of the data files
+OK   w29 in K63/Witness.lean is the graph of lower_bound/witness29.hex
+OK   W29_table in K63/Witness.lean: degrees and arcs inside the non-neighbourhoods, from witness29.txt
+OK   g14 in K63/Known.lean is the graph of upper_bound/data/free4/c_4_14.txt
+OK   z22 in K63/Known.lean is the circulant i -> i+1, i+4, i+10, i+17 on Z_22
+OK   z22 is isomorphic to the graph of upper_bound/data/free5/c_5_22.txt
+OK   z8 in K63/Known.lean is the circulant i -> i+1, i+6 on Z_8
+OK   c3 in K63/Known.lean is the directed triangle
+
+### 2. the Lean files contain no unfinished proof, no additional axiom, no evaluation by compiled code
+OK   none of the words sorry|admit|axiom|native_decide|ofReduceBool|unsafe|partial|opaque|implemented_by|extern|csimp
+
+### 3. build: every proof is checked by the kernel of Lean; K63/Audit.lean checks the axioms used
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (18276 jobs).
+OK   lake build
+
+### 4. leanchecker: the compiled declarations of each file are replayed through the kernel
+OK   K63.Defs
+OK   K63.Basic
+OK   K63.Forces
+OK   K63.Directed
+OK   K63.Lemmas
+OK   K63.Check
+OK   K63.Witness
+OK   K63.Small
+OK   K63.Known
+OK   K63.Upper
+OK   K63.Main
+OK   K63.Audit
+
+### 5. export of all declarations with everything they depend on; nanoda, then the kernel again
+     199 declarations of this development
+     export file: 550642 lines
+theorem K63.lower_bound : LE.le (OfNat.ofNat 30) (K63.kn3 (OfNat.ofNat 6)) := _
+
+theorem K63.upper_bound (h4a : K63.Lemma4a) (h4b : K63.Lemma4b) : LE.le (K63.kn3 (OfNat.ofNat 6)) (OfNat.ofNat 31) := _
+
+theorem K63.upper_bound' (h3b : K63.Lemma3b) (hA : K63.StageA) (h4b : K63.Lemma4b) :
+  LE.le (K63.kn3 (OfNat.ofNat 6)) (OfNat.ofNat 31) :=
+  _
+
+def K63.Lemma4a :
+  Prop :=
+  forall (D : K63.OGraph (Fin (OfNat.ofNat 31))),
+  K63.OGraph.Free D (OfNat.ofNat 6) → (forall (u : Fin (OfNat.ofNat 31)),
+    LE.le (OfNat.ofNat 8) (K63.OGraph.deg D u)) →
+  (forall (v : Fin (OfNat.ofNat 31)),
+  Ne (K63.OGraph.deg D v) (OfNat.ofNat 8))
+
+def K63.Lemma4b :
+  Prop :=
+  forall (D : K63.OGraph (Fin (OfNat.ofNat 31))),
+  K63.OGraph.Free D (OfNat.ofNat 6) → (forall (u : Fin (OfNat.ofNat 31)),
+    LE.le (OfNat.ofNat 9) (K63.OGraph.deg D u)) →
+  (forall (v : Fin (OfNat.ofNat 31)),
+  Eq (K63.OGraph.deg D v) (OfNat.ofNat 10) → LT.lt (OfNat.ofNat 70) (K63.OGraph.arcsIn D (K63.OGraph.nonN D v)))
+
+def K63.Lemma3b :
+  Prop :=
+  forall (J : K63.OGraph (Fin (OfNat.ofNat 22))),
+  K63.OGraph.Free J (OfNat.ofNat 5) → Exists
+    (fun (σ : Equiv.Perm (Fin (OfNat.ofNat 22))) =>
+    forall (a b : Fin (OfNat.ofNat 22)),
+    Iff (K63.OGraph.arc J a b) (K63.OGraph.arc K63.Z22 (DFunLike.coe σ a) (DFunLike.coe σ b)))
+
+def K63.StageA :
+  Prop :=
+  forall (D : K63.OGraph (Fin (OfNat.ofNat 31))),
+  K63.OGraph.Free D (OfNat.ofNat 6) → (forall (u : Fin (OfNat.ofNat 31)),
+    LE.le (OfNat.ofNat 8) (K63.OGraph.deg D u)) →
+  (forall (v : Fin (OfNat.ofNat 31)),
+  Eq (K63.OGraph.deg D v) (OfNat.ofNat 8) → Not (K63.OGraph.IsCopyOn D (K63.OGraph.nonN D v) K63.Z22))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6923 declarations with no errors
+OK   nanoda
+Lean default kernel accepts the solution
+OK   leanchecker --from-export
+
+ALL LEAN CHECKS PASSED

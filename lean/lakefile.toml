@@ -1,0 +1,16 @@
+name = "k63"
+version = "1.0.0"
+defaultTargets = ["K63"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "K63"

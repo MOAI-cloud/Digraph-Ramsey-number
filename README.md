@@ -21,7 +21,8 @@ transitive triangle. The values k(3,3) = 9 [2], k(4,3) = 15 and k(5,3) = 23 [4] 
 Orden [6] proved 30 ≤ k(6,3) ≤ 32. The lower bound is shown here by another free(6) graph on 29 vertices
 (Section 1). The upper bound improves the previous bound k(6,3) ≤ 32 of [6]: there is no free(6) graph on
 31 vertices. Its proof (Section 2) combines two elementary lemmas with an exhaustive computer search, described in
-Section 3. Section 4 explains how to repeat the computation.
+Section 3. Section 4 explains how to repeat the computation. Section 5 describes a formalization of the proof in
+Lean, in which the results of the computation are hypotheses.
 
 ## 1. The lower bound
 
@@ -65,9 +66,10 @@ the neighbours of v and I(v). The graphs in (b) and (c) are drawn with vertex i 
 (mod 20); the graph in (c) is line 69,168 of `upper_bound/data/free5/s20_le70.txt`.*
 
 For a vertex v of an oriented graph D, let N⁺(v) and N⁻(v) be its out- and in-neighbourhood,
-N(v) = N⁺(v) ∪ N⁻(v), and let I(v) = V(D) ∖ ({v} ∪ N(v)) be the set of its non-neighbours. For sets X, Y of
-vertices, e(X) is the number of arcs inside X and e(X, Y) the number of arcs between X and Y. Let KMAX(q) be the
-largest number of vertices of a free(q) graph, so that k(q,3) = KMAX(q) + 1.
+N(v) = N⁺(v) ∪ N⁻(v), and let I(v) = V(D) ∖ ({v} ∪ N(v)) be the set of its non-neighbours. The degree of v is
+|N(v)| = |N⁺(v)| + |N⁻(v)|. For sets X, Y of vertices, e(X) is the number of arcs inside X and e(X, Y) the number of
+arcs between X and Y. Let KMAX(q) be the largest number of vertices of a free(q) graph, so that
+k(q,3) = KMAX(q) + 1.
 
 Lemma 2 is due to Ihringer, Rajendraprasad and Weinert [4], where the first assertion of Lemma 1 is also noted. Both
 proofs are short and are given here to keep the argument self-contained.
@@ -175,8 +177,9 @@ utilities `pdftoppm` and `pdftocairo`.
 
 checks the file checksums (`SHA256SUMS`), verifies the 29-vertex graph, builds `ext` and `glue`, repeats Steps 1
 to 3 and compares the results with the files in `upper_bound/data/`, checks the logs of Step 4, compares the
-working files with the original files (`original/check_originals.py`) and redraws the figures. It takes about five
-minutes with eight threads. Step 4 itself is repeated with
+working files with the original files (`original/check_originals.py`), redraws the figures and compares the graphs
+written in the Lean files with the data. It takes about five minutes with eight threads. Step 4 itself is repeated
+with
 
 ```
 PAR=6 THR=4 upper_bound/scripts/step4_stageB.sh
@@ -185,7 +188,41 @@ PAR=6 THR=4 upper_bound/scripts/step4_stageB.sh
 which runs PAR slices at a time with THR threads each, can be interrupted and resumed, and takes about 110
 thread-hours in total.
 
-## 5. Files
+## 5. The proof in Lean
+
+The directory `lean/` contains a formalization of the proof in Lean 4 with the library Mathlib. With `kn3 n`
+standing for k(n,3), it proves
+
+```lean
+theorem lower_bound : 30 ≤ kn3 6
+
+theorem upper_bound (h4a : Lemma4a) (h4b : Lemma4b) : kn3 6 ≤ 31
+```
+
+where `Lemma4a` and `Lemma4b` are the statements of Lemma 4 (a) and (b). Lean does not repeat the computation of
+Section 3, so its results are hypotheses of the formal upper bound.
+
+The rest is checked: that the graph D of Section 1 is free(6), by evaluation in the kernel of Lean; Lemmas 1 and 2;
+Lemma 3 (a), which is proved there from Lemmas 1 and 2 without the programs `ext` and `glue`; and the proof of the
+upper bound from Lemma 4. Lemma 4 (a) is derived in Lean from Lemma 3 (b) and the result of Stage A, as in Step 3,
+so that k(6,3) ≤ 31 is also proved from these two statements and Lemma 4 (b). The corresponding derivation of
+Lemma 4 (b) from Lemma 3 (c) and the result of Stage B is not formalized, because the catalogue of Lemma 3 (c) is
+not part of the Lean development. The development also proves that k(6,3) ≤ 31 is equivalent to the conjunction of
+`Lemma4a` and `Lemma4b`, so that the two hypotheses assert nothing beyond the upper bound, and it recovers
+k(3,3) = 9, k(4,3) = 15, k(5,3) = 23 and k(6,3) ≤ 33 without hypotheses.
+
+No proof is left unfinished, no axiom is added to the three axioms of classical logic in Lean, and no compiled code
+is trusted. Besides the kernel of Lean, the proofs were checked with `leanchecker` and, after export together with
+everything they depend on in the libraries, with the independent type checker `nanoda`. The file `lean/README.md`
+gives the definitions, the correspondence with the lemmas above and the details of these checks, and
+
+```
+lean/check.sh
+```
+
+repeats them. This needs `elan`, the installer of Lean, and downloads about 7 GB the first time.
+
+## 6. Files
 
 ```
 lower_bound/          the 29-vertex graph: witness29.txt (arcs), witness29_adjacency.txt, witness29.hex,
@@ -196,11 +233,13 @@ upper_bound/scripts/  build.sh, step1_free4.sh ... step4_stageB.sh, check_stageB
 upper_bound/logs/     the logs of Step 4, and those of the repetition on 2026-12-01
 original/             the original files of the computation, with a description in original/README.md
 figures/              witness29, witness29_matrix, upper_bound31 (pdf, svg, png) and make_figures.py
+lean/                 the proof in Lean (Section 5), with a description in lean/README.md
 verify_all.sh, SHA256SUMS
 ```
 
-The catalogue files contain one graph per line: a graph on n vertices is written as n blocks of eight hexadecimal
-digits, the i-th block being the bit mask of the out-neighbours of vertex i.
+The catalogue files contain one graph per line: a graph on the vertices 0, …, n − 1 is written as n blocks of eight
+hexadecimal digits, the block of vertex i being the bit mask of its out-neighbours, in which the bit of value 2^j
+stands for vertex j.
 
 ## References
 
