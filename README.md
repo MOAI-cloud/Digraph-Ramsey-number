@@ -9,18 +9,19 @@ are free(n), so k(n,3) is one more than the largest number of vertices of a free
 
 In r(I_n, L_3), I_n stands for an independent set of n vertices and L_3 for the transitive tournament on three
 vertices. The name digraph Ramsey number is the one used by Larson and Mitchell [3], who write r(K\*\_n, L_3);
-Ihringer, Rajendraprasad and Weinert [4] write r(I_n, L_3) and speak of oriented Ramsey numbers. The notation k(n,m) is that
-of Erdős Problem #112 [5], a problem of Erdős and Rado [1] in which the transitive triangle is replaced by a
-transitive tournament on m vertices; k(n,3) is the case m = 3. In [3] and [5] the graphs are directed graphs, in
-which two vertices may be joined by arcs in both directions. This gives the same number, because deleting one arc
-from each such pair changes no independent set and creates no transitive triangle. The values k(3,3) = 9 [2],
-k(4,3) = 15 and k(5,3) = 23 [4] are known.
+Ihringer, Rajendraprasad and Weinert [4] write r(I_n, L_3) and speak of oriented Ramsey numbers, and Orden [6] calls
+k(6,3) the Erdős–Rado number. The notation k(n,m) is that of Erdős Problem #112 [5], a problem of Erdős and Rado [1]
+in which the transitive triangle is replaced by a transitive tournament on m vertices; k(n,3) is the case m = 3. In
+[3] and [5] the graphs are directed graphs, in which two vertices may be joined by arcs in both directions. This
+gives the same number, because deleting one arc from each such pair changes no independent set and creates no
+transitive triangle. The values k(3,3) = 9 [2], k(4,3) = 15 and k(5,3) = 23 [4] are known.
 
 **Theorem.** 30 ≤ k(6,3) ≤ 31.
 
-The lower bound comes from a free(6) graph on 29 vertices (Section 1). The upper bound improves the previous bound
-k(6,3) ≤ 32: there is no free(6) graph on 31 vertices. Its proof (Section 2) combines two elementary lemmas with an
-exhaustive computer search, described in Section 3. Section 4 explains how to repeat the computation.
+Orden [6] proved 30 ≤ k(6,3) ≤ 32. The lower bound is shown here by another free(6) graph on 29 vertices
+(Section 1). The upper bound improves the previous bound k(6,3) ≤ 32 of [6]: there is no free(6) graph on
+31 vertices. Its proof (Section 2) combines two elementary lemmas with an exhaustive computer search, described in
+Section 3. Section 4 explains how to repeat the computation.
 
 ## 1. The lower bound
 
@@ -207,6 +208,8 @@ digits, the i-th block being the bit mask of the out-neighbours of vertex i.
    (1967), 624–633.
 2. J.-C. Bermond, Some Ramsey numbers for directed graphs, Discrete Math. 9 (1974), 313–321.
 3. J. A. Larson and W. J. Mitchell, On a problem of Erdős and Rado, Ann. Comb. 1 (1997), 245–252.
-4. F. Ihringer, D. Rajendraprasad and T. V. Weinert, New bounds on the Ramsey number r(I_m, L_n),
-   arXiv:1707.09556.
+4. F. Ihringer, D. Rajendraprasad and T. Weinert, New bounds on the Ramsey number r(I_m, L_n), Discrete Math. 344
+   (2021), no. 3, 112268; arXiv:1707.09556.
 5. T. F. Bloom, Erdős Problem #112, https://www.erdosproblems.com/112, accessed 2026-12-01.
+6. T. S. Orden, New bounds on the Erdős-Rado number k(6,3): 30 <= k(6,3) <= 32, Zenodo (2026),
+   https://doi.org/10.5281/zenodo.24064870.
