@@ -1,0 +1,3 @@
+# 2026-12-01T16:00:14+00:00 glue 6 3 5 data/free5/c_5_22.txt --mindeg 8 --threads 4
+q=6 a=3 b=5 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=3.38s threads=4
+exit=0

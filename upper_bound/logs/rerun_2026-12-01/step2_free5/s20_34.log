@@ -1,0 +1,3 @@
+# 2026-12-01T15:55:52+00:00 glue 5 3 4 /home/moai/Desktop/Ramsey/k63_proof_30_31/upper_bound/data/free4/c_4_12.txt --mindeg-apex --maxarcs 70
+q=5 a=3 b=4 J=120265 invalidJ=0 badlines=0 distinctH=80 minarcs=70 maxarcs=70 time=131.97s threads=4
+exit=0

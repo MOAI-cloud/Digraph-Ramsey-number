@@ -1,0 +1,8 @@
+# first invocation: SLICES=31500 THR=6 scripts/step4_stageB.sh (2026-12-01 16:01 UTC)
+# glue finished normally (see slice_31500.log: exit=0, distinctH=0). The wrapper's own last line then failed to parse
+# because step4_stageB.sh had been edited (a comment) while it was running; its output was:
+#   ./scripts/step4_stageB.sh: line 32: unexpected EOF while looking for matching `"'
+#   step4 sample rc=2
+# second invocation (same command; the finished slice is skipped, only the check runs):
+/home/moai/Desktop/Ramsey/k63_proof_30_31/upper_bound/work/stageB: 1 slice logs, 1500 of 153623 catalogue graphs covered, glue wall time 0.1 h (x threads: 0.7 thread-hours)
+OK (partial): every slice present is complete, valid and found no graph

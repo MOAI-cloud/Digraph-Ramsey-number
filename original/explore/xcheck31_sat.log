@@ -1,0 +1,11 @@
+N=31 prefix=((5, 5),) rule=Mm: 153623 cores, 300 to run, 4 sub-profiles, 9 chunks, budget=3000000
+  50/300 {'UNSAT': 50} worst=74.2s avg=11.887s conflicts=751111 [600s]
+  100/300 {'UNSAT': 100} worst=74.2s avg=12.342s conflicts=1602252 [646s]
+  150/300 {'UNSAT': 150} worst=74.2s avg=12.341s conflicts=2453263 [1271s]
+  200/300 {'UNSAT': 200} worst=74.2s avg=13.376s conflicts=3600880 [1430s]
+  250/300 {'UNSAT': 250} worst=79.5s avg=12.750s conflicts=4373916 [1795s]
+  281/300 {'UNSAT': 281} worst=79.5s avg=12.849s conflicts=5176286 [1860s]
+  282/300 {'UNSAT': 282} worst=79.5s avg=12.803s conflicts=5176290 [1868s]
+  283/300 {'UNSAT': 283} worst=79.5s avg=12.859s conflicts=5186412 [1904s]
+  300/300 {'UNSAT': 300} worst=95.2s avg=13.157s conflicts=5635425 [2110s]
+DONE prefix=((5, 5),): {'UNSAT': 300} worst=95.2s wall=2110s

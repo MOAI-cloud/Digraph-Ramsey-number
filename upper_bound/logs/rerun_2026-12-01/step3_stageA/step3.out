@@ -1,0 +1,6 @@
+   type (3,5): q=6 a=3 b=5 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=3.38s threads=4
+   type (4,4): q=6 a=4 b=4 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=6.99s threads=4
+   type (5,3): q=6 a=5 b=3 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=3.40s threads=4
+OK   no free(6) graph on 31 vertices has a vertex of degree 8
+STEP 3 PASSED
+step3 rc=0

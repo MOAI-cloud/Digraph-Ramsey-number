@@ -1,0 +1,9 @@
+# Origin of the graph in witness29.txt (not needed to verify it).
+# It is line 2573 of original/explore/pop29/all29.txt, a list of 2,716 pairwise non-isomorphic free(6) graphs on
+# 29 vertices found by randomized search, given here in that file's format (29 blocks of 8 hexadecimal digits,
+# block i = bit mask of the out-neighbours of vertex i):
+1c0000040070000103800002100c0c000260808002a004400805090000900e000140c02004060110080321000402601001d00008014000a8022000c80090024804004034000090a40000f00408003104140e000018010a0010080640000f00010028044100110a01020090820100403200003112
+# Old vertex k becomes vertex new[k] of witness29.txt; new = 
+15 14 16 12 28 9 22 19 23 27 10 20 4 11 21 26 8 18 25 3 5 0 24 17 2 7 6 1 13
+# The relabelling was chosen, by a search over cyclic orders, so that most arcs have the form i -> i+s (mod 29)
+# with s in {1, 8, 13, 15, 20, 27}: 132 of the 142 arcs do.

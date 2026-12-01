@@ -1,0 +1,48 @@
+== step 1: ext 4 15 (threads 4), started 2026-12-01T15:55:07+00:00
+n=4 N=1: 1 graphs, arcs in [0,0]
+n=4 N=2: 2 graphs, arcs in [0,1]
+n=4 N=3: 6 graphs, arcs in [0,3]
+n=4 N=4: 21 graphs, arcs in [1,5]
+n=4 N=5: 108 graphs, arcs in [2,8]
+n=4 N=6: 798 graphs, arcs in [3,12]
+n=4 N=7: 6982 graphs, arcs in [5,16]
+n=4 N=8: 58353 graphs, arcs in [7,21]
+n=4 N=9: 340754 graphs, arcs in [9,27]
+n=4 N=10: 942854 graphs, arcs in [14,29]
+n=4 N=11: 788364 graphs, arcs in [19,33]
+n=4 N=12: 120265 graphs, arcs in [26,36]
+n=4 N=13: 1786 graphs, arcs in [33,39]
+n=4 N=14: 1 graphs, arcs in [42,42]
+n=4 N=15: 0 graphs, arcs in [0,0]
+ext finished in 42 s
+OK   work/free4/c_4_12.txt == data/free4/c_4_12.txt (120265 graphs)
+OK   work/free4/c_4_13.txt == data/free4/c_4_13.txt (1786 graphs)
+OK   work/free4/c_4_14.txt == data/free4/c_4_14.txt (1 graphs)
+OK   work/free4/c_4_15.txt == data/free4/c_4_15.txt (0 graphs)
+== cross-check with glue: free(3) catalogues by ext, then free(4) on 12..15 vertices by apex gluing
+   M=12 d=3: q=4 a=0 b=3 J=1 invalidJ=0 badlines=0 distinctH=17 minarcs=29 maxarcs=31 time=0.02s threads=4
+   M=12 d=3: q=4 a=1 b=2 J=1 invalidJ=0 badlines=0 distinctH=3501 minarcs=26 maxarcs=32 time=0.01s threads=4
+   M=12 d=3: q=4 a=2 b=1 J=1 invalidJ=0 badlines=0 distinctH=3501 minarcs=26 maxarcs=32 time=0.01s threads=4
+   M=12 d=3: q=4 a=3 b=0 J=1 invalidJ=0 badlines=0 distinctH=17 minarcs=29 maxarcs=31 time=0.00s threads=4
+   M=12 d=4: q=4 a=1 b=3 J=7 invalidJ=0 badlines=0 distinctH=34528 minarcs=26 maxarcs=34 time=0.06s threads=4
+   M=12 d=4: q=4 a=2 b=2 J=7 invalidJ=0 badlines=0 distinctH=87087 minarcs=26 maxarcs=35 time=0.19s threads=4
+   M=12 d=4: q=4 a=3 b=1 J=7 invalidJ=0 badlines=0 distinctH=34528 minarcs=26 maxarcs=34 time=0.07s threads=4
+   M=12 d=5: q=4 a=2 b=3 J=31 invalidJ=0 badlines=0 distinctH=11403 minarcs=30 maxarcs=35 time=0.04s threads=4
+   M=12 d=5: q=4 a=3 b=2 J=31 invalidJ=0 badlines=0 distinctH=11403 minarcs=30 maxarcs=35 time=0.09s threads=4
+   M=12 d=6: q=4 a=3 b=3 J=25 invalidJ=0 badlines=0 distinctH=3 minarcs=36 maxarcs=36 time=0.00s threads=4
+OK   glue rebuilds c_4_12 exactly (120265 graphs)
+   M=13 d=4: q=4 a=1 b=3 J=1 invalidJ=0 badlines=0 distinctH=68 minarcs=33 maxarcs=37 time=0.01s threads=4
+   M=13 d=4: q=4 a=2 b=2 J=1 invalidJ=0 badlines=0 distinctH=528 minarcs=33 maxarcs=37 time=0.02s threads=4
+   M=13 d=4: q=4 a=3 b=1 J=1 invalidJ=0 badlines=0 distinctH=68 minarcs=33 maxarcs=37 time=0.00s threads=4
+   M=13 d=5: q=4 a=2 b=3 J=7 invalidJ=0 badlines=0 distinctH=1135 minarcs=33 maxarcs=38 time=0.00s threads=4
+   M=13 d=5: q=4 a=3 b=2 J=7 invalidJ=0 badlines=0 distinctH=1135 minarcs=33 maxarcs=38 time=0.02s threads=4
+   M=13 d=6: q=4 a=3 b=3 J=31 invalidJ=0 badlines=0 distinctH=4 minarcs=39 maxarcs=39 time=0.06s threads=4
+OK   glue rebuilds c_4_13 exactly (1786 graphs)
+   M=14 d=5: q=4 a=2 b=3 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.00s threads=4
+   M=14 d=5: q=4 a=3 b=2 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.00s threads=4
+   M=14 d=6: q=4 a=3 b=3 J=7 invalidJ=0 badlines=0 distinctH=1 minarcs=42 maxarcs=42 time=0.00s threads=4
+OK   glue rebuilds c_4_14 exactly (1 graphs)
+   M=15 d=6: q=4 a=3 b=3 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.01s threads=4
+OK   glue rebuilds c_4_15 exactly (0 graphs)
+STEP 1 PASSED
+step1 rc=0

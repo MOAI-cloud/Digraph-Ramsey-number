@@ -1,0 +1,21 @@
+== step 2a: free(5) graphs on 23 vertices (catalogue c_4_14 from /home/moai/Desktop/Ramsey/k63_proof_30_31/upper_bound/data/free4)
+   m23_44: q=5 a=4 b=4 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.03s threads=4
+OK   no free(5) graph on 23 vertices, so KMAX(5) = 22
+== step 2b: free(5) graphs on 22 vertices
+   m22_34: q=5 a=3 b=4 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.03s threads=4
+   m22_43: q=5 a=4 b=3 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.01s threads=4
+   m22_44: q=5 a=4 b=4 J=1786 invalidJ=0 badlines=0 distinctH=1 minarcs=88 maxarcs=88 time=0.30s threads=4
+OK   union == data/free5/c_5_22.txt (1 graph)
+== step 2c: free(5) graphs on 20 vertices with at most 70 arcs
+   s20_14: q=5 a=1 b=4 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.01s threads=4
+   s20_23: q=5 a=2 b=3 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.02s threads=4
+   s20_32: q=5 a=3 b=2 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.02s threads=4
+   s20_41: q=5 a=4 b=1 J=1 invalidJ=0 badlines=0 distinctH=0 minarcs=-1 maxarcs=-1 time=0.01s threads=4
+   s20_24: q=5 a=2 b=4 J=1786 invalidJ=0 badlines=0 distinctH=32759 minarcs=68 maxarcs=70 time=6.85s threads=4
+   s20_33: q=5 a=3 b=3 J=1786 invalidJ=0 badlines=0 distinctH=151090 minarcs=68 maxarcs=70 time=30.70s threads=4
+   s20_42: q=5 a=4 b=2 J=1786 invalidJ=0 badlines=0 distinctH=32759 minarcs=68 maxarcs=70 time=6.90s threads=4
+   s20_34: q=5 a=3 b=4 J=120265 invalidJ=0 badlines=0 distinctH=80 minarcs=70 maxarcs=70 time=131.97s threads=4
+   s20_43: q=5 a=4 b=3 J=120265 invalidJ=0 badlines=0 distinctH=80 minarcs=70 maxarcs=70 time=129.70s threads=4
+OK   union == data/free5/s20_le70.txt (153623 graphs)
+STEP 2 PASSED
+step2 rc=0
