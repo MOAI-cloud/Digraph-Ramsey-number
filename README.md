@@ -1,11 +1,20 @@
 # 30 ≤ k(6,3) ≤ 31
 
-For n ≥ 2, let k(n,3) be the least integer k such that every oriented graph on k vertices contains a transitive
-triangle or an independent set of n vertices (Erdős Problem #112). Here an oriented graph has no loops and at most
-one arc between any two vertices, and a transitive triangle consists of three vertices s, m, t with arcs s → m,
-m → t and s → t. An oriented graph with neither a transitive triangle nor an independent set of n vertices is
-called free(n). Induced subgraphs of free(n) graphs are free(n), so k(n,3) is one more than the largest number of
-vertices of a free(n) graph.
+For n ≥ 2, let k(n,3) be the digraph Ramsey number r(I_n, L_3): the least integer k such that every oriented graph
+on k vertices contains a transitive triangle or an independent set of n vertices. Here an oriented graph has no
+loops and at most one arc between any two vertices, and a transitive triangle consists of three vertices s, m, t
+with arcs s → m, m → t and s → t. An oriented graph with neither a transitive triangle nor an independent set of n
+vertices is called free(n) below; in [4] such graphs are called {I_n, L_3}-free. Induced subgraphs of free(n) graphs
+are free(n), so k(n,3) is one more than the largest number of vertices of a free(n) graph.
+
+In r(I_n, L_3), I_n stands for an independent set of n vertices and L_3 for the transitive tournament on three
+vertices. The name digraph Ramsey number is the one used by Larson and Mitchell [3], who write r(K\*\_n, L_3);
+Ihringer, Rajendraprasad and Weinert [4] write r(I_n, L_3) and speak of oriented Ramsey numbers. The notation k(n,m) is that
+of Erdős Problem #112 [5], a problem of Erdős and Rado [1] in which the transitive triangle is replaced by a
+transitive tournament on m vertices; k(n,3) is the case m = 3. In [3] and [5] the graphs are directed graphs, in
+which two vertices may be joined by arcs in both directions. This gives the same number, because deleting one arc
+from each such pair changes no independent set and creates no transitive triangle. The values k(3,3) = 9 [2],
+k(4,3) = 15 and k(5,3) = 23 [4] are known.
 
 **Theorem.** 30 ≤ k(6,3) ≤ 31.
 
@@ -57,7 +66,10 @@ the neighbours of v and I(v). The graphs in (b) and (c) are drawn with vertex i 
 For a vertex v of an oriented graph D, let N⁺(v) and N⁻(v) be its out- and in-neighbourhood,
 N(v) = N⁺(v) ∪ N⁻(v), and let I(v) = V(D) ∖ ({v} ∪ N(v)) be the set of its non-neighbours. For sets X, Y of
 vertices, e(X) is the number of arcs inside X and e(X, Y) the number of arcs between X and Y. Let KMAX(q) be the
-largest number of vertices of a free(q) graph.
+largest number of vertices of a free(q) graph, so that k(q,3) = KMAX(q) + 1.
+
+Lemma 2 is due to Ihringer, Rajendraprasad and Weinert [4], where the first assertion of Lemma 1 is also noted. Both
+proofs are short and are given here to keep the argument self-contained.
 
 **Lemma 1.** Let D be free(n) and let v be a vertex of D. Then N⁺(v) and N⁻(v) are independent, so v has at most
 n − 1 out-neighbours and at most n − 1 in-neighbours; every arc between N⁺(v) and N⁻(v) goes from N⁺(v) to N⁻(v);
@@ -67,7 +79,7 @@ and D[I(v)] is free(n − 1), so |I(v)| ≤ KMAX(n − 1).
 If x ∈ N⁺(v), y ∈ N⁻(v) and y → x, then y → v, v → x, y → x is a transitive triangle. An independent set of n − 1
 vertices in I(v), together with v, would be an independent set of n vertices. ∎
 
-**Lemma 2.** Let D be free(n), let v be a vertex of D, and let S be N⁺(v) or N⁻(v), with |S| = n − 1. Then
+**Lemma 2** ([4])**.** Let D be free(n), let v be a vertex of D, and let S be N⁺(v) or N⁻(v), with |S| = n − 1. Then
 e(S, I(v)) ≥ 2|I(v)| − 2(n − 1).
 
 *Proof.* S is independent by Lemma 1, so every y ∈ I(v) has a neighbour in S, for otherwise S ∪ {y} would be an
@@ -88,6 +100,9 @@ The remaining ingredients are computational; Section 3 explains how they were ob
 
 (c) Up to isomorphism, the free(5) graphs on 20 vertices with at most 70 arcs are the 153,623 graphs listed in
 `upper_bound/data/free5/s20_le70.txt`.
+
+Part (a) is known: it says that k(4,3) = 15 and k(5,3) = 23 [4]. The graph Z₂₂ is the one given in [4] to show that
+k(5,3) > 22.
 
 **Lemma 4.** Let D be a free(6) graph on 31 vertices in which every vertex has degree at least 8.
 
@@ -185,3 +200,13 @@ verify_all.sh, SHA256SUMS
 
 The catalogue files contain one graph per line: a graph on n vertices is written as n blocks of eight hexadecimal
 digits, the i-th block being the bit mask of the out-neighbours of vertex i.
+
+## References
+
+1. P. Erdős and R. Rado, Partition relations and transitivity domains of binary relations, J. London Math. Soc. 42
+   (1967), 624–633.
+2. J.-C. Bermond, Some Ramsey numbers for directed graphs, Discrete Math. 9 (1974), 313–321.
+3. J. A. Larson and W. J. Mitchell, On a problem of Erdős and Rado, Ann. Comb. 1 (1997), 245–252.
+4. F. Ihringer, D. Rajendraprasad and T. V. Weinert, New bounds on the Ramsey number r(I_m, L_n),
+   arXiv:1707.09556.
+5. T. F. Bloom, Erdős Problem #112, https://www.erdosproblems.com/112, accessed 2026-12-01.
