@@ -18,11 +18,12 @@ transitive triangle. The values k(3,3) = 9 [2], k(4,3) = 15 and k(5,3) = 23 [4] 
 
 **Theorem.** 30 ≤ k(6,3) ≤ 31.
 
-Orden [6] proved 30 ≤ k(6,3) ≤ 32. The lower bound is shown here by another free(6) graph on 29 vertices
-(Section 1). The upper bound improves the previous bound k(6,3) ≤ 32 of [6]: there is no free(6) graph on
-31 vertices. Its proof (Section 2) combines two elementary lemmas with an exhaustive computer search, described in
-Section 3. Section 4 explains how to repeat the computation. Section 5 describes a formalization of the proof in
-Lean, in which the results of the computation are hypotheses.
+Orden [6] proved 30 ≤ k(6,3) ≤ 32. The lower bound is shown here by another free(6) graph on 29 vertices, with
+142 arcs where the graph of [6] has 140 (Section 1). The upper bound improves the previous bound k(6,3) ≤ 32 of [6]:
+there is no free(6) graph on 31 vertices. Its proof (Section 2) combines two elementary lemmas with an exhaustive
+computer search, described in Section 3. Section 4 explains how to repeat the computation. Section 5 describes a
+formalization of the proof in Lean, in which the results of the computation are hypotheses: it checks the reasoning
+of Section 2, not the computation.
 
 ## 1. The lower bound
 
@@ -71,8 +72,8 @@ N(v) = N⁺(v) ∪ N⁻(v), and let I(v) = V(D) ∖ ({v} ∪ N(v)) be the set of
 arcs between X and Y. Let KMAX(q) be the largest number of vertices of a free(q) graph, so that
 k(q,3) = KMAX(q) + 1.
 
-Lemma 2 is due to Ihringer, Rajendraprasad and Weinert [4], where the first assertion of Lemma 1 is also noted. Both
-proofs are short and are given here to keep the argument self-contained.
+Lemma 2 is due to Ihringer, Rajendraprasad and Weinert (Lemma 3.3 in the arXiv version of [4]), where the first
+assertion of Lemma 1 is also noted. Both proofs are short and are given here to keep the argument self-contained.
 
 **Lemma 1.** Let D be free(n) and let v be a vertex of D. Then N⁺(v) and N⁻(v) are independent, so v has at most
 n − 1 out-neighbours and at most n − 1 in-neighbours; every arc between N⁺(v) and N⁻(v) goes from N⁺(v) to N⁻(v);
@@ -104,14 +105,20 @@ The remaining ingredients are computational; Section 3 explains how they were ob
 (c) Up to isomorphism, the free(5) graphs on 20 vertices with at most 70 arcs are the 153,623 graphs listed in
 `upper_bound/data/free5/s20_le70.txt`.
 
-Part (a) is known: it says that k(4,3) = 15 and k(5,3) = 23 [4]. The graph Z₂₂ is the one given in [4] to show that
-k(5,3) > 22.
+Part (a) is known: it says that k(4,3) = 15 and k(5,3) = 23, which [4] proves by hand. Parts (b) and (c) are results
+of the computation of Section 3, and no proof of them without a computer is known. The graph Z₂₂ is the one given in
+[4] to show that k(5,3) > 22, but [4] does not show that it is the only one; part (b) is listed in [6] among side
+facts found by a SAT enumeration that is not certified there. Part (c) is new.
 
 **Lemma 4.** Let D be a free(6) graph on 31 vertices in which every vertex has degree at least 8.
 
 (a) No vertex of D has degree 8.
 
 (b) If every vertex of D has degree at least 9, then no vertex v of D with degree 10 has e(I(v)) ≤ 70.
+
+Lemma 4 is also a result of the computation. Part (a) is among the same side facts of [6]: there, too, degree 8 is
+excluded by gluing onto Z₂₂ (as in Step 3 below), and it is noted that a free(6) graph on 31 vertices would then have
+every degree 9 or 10 and a vertex of degree 10, as in the proof below. Part (b) is new.
 
 *Proof of the upper bound.* Let D be a free(6) graph on 31 vertices and v a vertex of D. By Lemma 1, v has at most
 five out-neighbours and five in-neighbours, so its degree is at most 10, and |I(v)| ≤ 22 by Lemma 3(a), so its degree
@@ -164,7 +171,9 @@ catalogue exactly; one slice of Step 4, chosen at random, was repeated as well (
 
 The results were also checked by independent means. SAT solving with LRAT proofs checked by the verified checker
 cake_lpr confirms KMAX(4) = 14, KMAX(5) = 22 and the completeness of the free(4) catalogues on 13 and 14 vertices,
-and 300 randomly chosen cases of Step 4 were refuted by a SAT solver. These records are in `original/explore/`.
+and 300 randomly chosen cases of Step 4 were refuted by a SAT solver. The records of these runs are in
+`original/explore/`. They give the hash of each formula and the verdict of the checker, but the program that wrote
+the formulas is not part of this directory, so these checks cannot be repeated from it.
 
 ## 4. Repeating the computation
 
@@ -200,16 +209,18 @@ theorem upper_bound (h4a : Lemma4a) (h4b : Lemma4b) : kn3 6 ≤ 31
 ```
 
 where `Lemma4a` and `Lemma4b` are the statements of Lemma 4 (a) and (b). Lean does not repeat the computation of
-Section 3, so its results are hypotheses of the formal upper bound.
+Section 3, so its results are hypotheses of the formal upper bound. The development also proves that k(6,3) ≤ 31 is
+equivalent to the conjunction of `Lemma4a` and `Lemma4b`. The two hypotheses therefore assert nothing beyond the
+upper bound, but for the same reason the formalization adds nothing to the reliability of the computation: the
+formal upper bound rests on Section 3 exactly as the proof of Section 2 does.
 
-The rest is checked: that the graph D of Section 1 is free(6), by evaluation in the kernel of Lean; Lemmas 1 and 2;
-Lemma 3 (a), which is proved there from Lemmas 1 and 2 without the programs `ext` and `glue`; and the proof of the
-upper bound from Lemma 4. Lemma 4 (a) is derived in Lean from Lemma 3 (b) and the result of Stage A, as in Step 3,
-so that k(6,3) ≤ 31 is also proved from these two statements and Lemma 4 (b). The corresponding derivation of
-Lemma 4 (b) from Lemma 3 (c) and the result of Stage B is not formalized, because the catalogue of Lemma 3 (c) is
-not part of the Lean development. The development also proves that k(6,3) ≤ 31 is equivalent to the conjunction of
-`Lemma4a` and `Lemma4b`, so that the two hypotheses assert nothing beyond the upper bound, and it recovers
-k(3,3) = 9, k(4,3) = 15, k(5,3) = 23 and k(6,3) ≤ 33 without hypotheses.
+What Lean checks is the rest: that the graph D of Section 1 is free(6), by evaluation in the kernel of Lean; Lemmas 1
+and 2; Lemma 3 (a), which is proved there from Lemmas 1 and 2 without the programs `ext` and `glue`; and the proof of
+the upper bound from Lemma 4. Lemma 4 (a) is derived in Lean from Lemma 3 (b) and the result of Stage A, as in
+Step 3, so that k(6,3) ≤ 31 is also proved from these two statements and Lemma 4 (b). The corresponding derivation
+of Lemma 4 (b) from Lemma 3 (c) and the result of Stage B is not formalized, because the catalogue of Lemma 3 (c) is
+not part of the Lean development. The development also recovers k(3,3) = 9, k(4,3) = 15, k(5,3) = 23 and
+k(6,3) ≤ 33 without hypotheses.
 
 No proof is left unfinished, no axiom is added to the three axioms of classical logic in Lean, and no compiled code
 is trusted. Besides the kernel of Lean, the proofs were checked with `leanchecker` and, after export together with

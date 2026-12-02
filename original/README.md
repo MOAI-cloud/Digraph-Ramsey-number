@@ -24,8 +24,8 @@ python3 original/check_originals.py
 | `explore/ext.cpp`, `explore/og.hpp`, `explore/ext` | the extension program, the graph library and the binary that built the free(4) catalogues (md5 `4b30ab198990279e2f92d20f86edafd9`) |
 | `explore/cat/c_4_12.txt`, …, `c_4_15.txt` | the free(4) catalogues used in Step 2 |
 | `explore/pop29/all29.txt` | 2,716 pairwise non-isomorphic free(6) graphs on 29 vertices; the graph of Figure 1 is line 2573 |
-| `explore/cert_cat_4.jsonl` | SAT certificates (CaDiCaL, LRAT proofs checked by cake_lpr) for the completeness of `c_4_13.txt` and `c_4_14.txt` |
-| `explore/cert_aux.jsonl` | SAT certificates of the same kind; the rows of kind `kmax` prove KMAX(4) = 14 and KMAX(5) = 22 |
+| `explore/cert_cat_4.jsonl` | records of the SAT runs (CaDiCaL, with LRAT proofs checked by cake_lpr) behind the completeness of `c_4_13.txt` and `c_4_14.txt`: the hash of each formula and the verdict of the checker; the proofs themselves were not kept |
+| `explore/cert_aux.jsonl` | records of the same kind; the rows of kind `kmax` are the refutations behind KMAX(4) = 14 and KMAX(5) = 22 |
 | `explore/xcheck31_sat.jsonl`, `.log` | 300 randomly chosen cases of Step 4, each refuted by a SAT solver |
 | `explore/prod_31.jsonl`, `.log` | a direct SAT attack on 31 vertices: 249 of 272 cases refuted, 23 left open (not used in the proof) |
 

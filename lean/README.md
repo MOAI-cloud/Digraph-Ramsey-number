@@ -3,7 +3,9 @@
 This directory contains a formalization in Lean 4, with the library Mathlib, of the proof of 30 ≤ k(6,3) ≤ 31 given in
 the README of the repository. Lean checks every step of what is formalized. It does not repeat the computation of
 Section 3, of which the searches alone took about 112 thread-hours of compiled code: the results of that computation
-are hypotheses of the formal upper bound.
+are hypotheses of the formal upper bound. Taken together, these hypotheses are equivalent to k(6,3) ≤ 31
+(`upper_bound_iff` below). The formalization therefore checks the reasoning but not the computation, on which the
+formal upper bound rests exactly as the proof in the README does.
 
 ## Statements
 
